@@ -16,7 +16,7 @@ open import Agda.Builtin.Cubical.Sub public
 variable
   ℓ ℓ' ℓ'' : Level
 
-record Σ {ℓ ℓ' : Level} (A : Type ℓ) (B : A → Type ℓ') : Type (ℓ ⊔ ℓ') where
+record Σ (A : Type ℓ) (B : A → Type ℓ') : Type (ℓ ⊔ ℓ') where
   constructor _,_ 
   field
     fst : A
