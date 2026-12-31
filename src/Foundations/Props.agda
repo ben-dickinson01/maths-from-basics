@@ -63,3 +63,13 @@ isSetΣ Aset Bset x y p q =
 
 isPropisProp : {A : Type ℓ} → (isProp (isProp A))
 isPropisProp {A = A} f g = λ i x y → isProp→isSet f x y (f x y) (g x y) i
+
+isPropisContr : {A : Type ℓ} → isProp (isContr A)
+isPropisContr {A = A} c = isPropΣ hA (λ a → isPropΠ λ x p q i j → isProp→isSet hA x a p q i j) c
+  where
+    hA : isProp A
+    hA = isContr→isProp c
+
+isPropisSet : {A : Type ℓ} → isProp (isSet A)
+isPropisSet {A = A} = isPropΠ λ a → isPropΠ λ x → isPropisProp
+
