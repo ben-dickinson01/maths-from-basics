@@ -46,4 +46,17 @@ isPropΣ hA hB x y = λ i → p i , isProp→PathP hB p (snd x) (snd y) i
   where
     p = hA (fst x) (fst y)
 
+isSetΠ : {A : Type ℓ} {B : A → Type ℓ'} → ((x : A) → isSet (B x)) → isSet ((x : A) → B x)
+isSetΠ h f g p q = λ i j x → h x (f x) (g x) (λ k → p k x) (λ k → q k x) i j
 
+isSet→isPropPathP : {A : Type ℓ} {B : A → Type ℓ'} → ((x : A) → isSet (B x))
+  → {a a' : A} (r : a ≡ a') (b : B a) (b' : B a') → isProp (PathP (λ j → B (r j)) b b')
+isSet→isPropPathP {B = B} Bset {a = a} r b = J (λ a₁ p → (b' : B a₁) → isProp (PathP (λ j → B (p j)) b b')) (λ b' → Bset a b b') r 
+
+isSetΣ : {A : Type ℓ} {B : A → Type ℓ'} → isSet A → ((x : A) → isSet (B x)) → isSet (Σ A B)
+isSetΣ Aset Bset x y p q =
+  λ i j → c i j
+        , isProp→PathP (λ r → isSet→isPropPathP Bset r (snd x) (snd y))
+                       c (λ k → snd (p k)) (λ k → snd (q k)) i j
+  where
+    c = Aset (fst x) (fst y) (λ k → fst (p k)) (λ k → fst (q k))
