@@ -1,0 +1,8 @@
+{-# OPTIONS --cubical --safe #-}
+
+-- Imports every module, so `agda src/Everything.agda` checks the whole library.
+module Everything where
+
+import Prelude
+import Foundations.Interval
+import Foundations.Props
