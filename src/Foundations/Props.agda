@@ -21,13 +21,29 @@ isContr→isProp (a , p) = λ x y → p x ∙ sym (p y)
 -- every proposition is a set
 isProp→isSet : {A : Type ℓ} → isProp A → isSet A
 isProp→isSet h = λ x y → isContr→isProp (h x y , λ p i j → hcomp (λ k → λ { (i = i0) → h x (p j) k
-        ; (i = i1) → h x (h x y j) k
-        ; (j = i0) → h x x k
-        ; (j = i1) → h x y k }) x)
+  ; (i = i1) → h x (h x y j) k
+  ; (j = i0) → h x x k
+  ; (j = i1) → h x y k }) x)
 
 -- closure properties
 isPropΠ : {A : Type ℓ} {B : A → Type ℓ'} → ((x : A) → isProp (B x)) → isProp ((x : A) → B x)
 isPropΠ h f g = funExt (λ x → h x (f x) (g x))
 
--- Σ-types are not yet available; define them (as a record) before this one.
--- isPropΣ : ...
+-- Over any path in the base, two points of a family of propositions are connected by a dependent path.
+-- Move b along p to b₀ : B a' (the filler c), then use propositionality of B a' to reach b'.
+isProp→PathP : {A : Type ℓ} {B : A → Type ℓ'} → ((x : A) → isProp (B x))
+  → {a a' : A} (p : a ≡ a') (b : B a) (b' : B a') → PathP (λ i → B (p i)) b b'
+isProp→PathP {B = B} hB {a' = a'} p b b' = λ i → hcomp (λ j → λ {(i = i0) → b; (i = i1) → hB a' b₀ b' j}) (c i)
+  where
+    b₀ : B a'
+    b₀ = transport (cong B p) b
+    c : PathP (λ i → B (p i)) b b₀
+    c = λ i → transp (λ j → B (p (i ∧ j))) (~ i) b
+
+-- Prop is closed under Σ
+isPropΣ : {A : Type ℓ} {B : A → Type ℓ'} → isProp A → ((x : A) → isProp (B x)) → isProp (Σ A B)
+isPropΣ hA hB x y = λ i → p i , isProp→PathP hB p (snd x) (snd y) i
+  where
+    p = hA (fst x) (fst y)
+
+
