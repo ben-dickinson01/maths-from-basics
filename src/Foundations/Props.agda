@@ -60,3 +60,6 @@ isSetΣ Aset Bset x y p q =
                        c (λ k → snd (p k)) (λ k → snd (q k)) i j
   where
     c = Aset (fst x) (fst y) (λ k → fst (p k)) (λ k → fst (q k))
+
+isPropisProp : {A : Type ℓ} → (isProp (isProp A))
+isPropisProp {A = A} f g = λ i x y → isProp→isSet f x y (f x y) (g x y) i
