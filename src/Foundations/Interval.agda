@@ -23,6 +23,7 @@ funExt : {A : Type ℓ} {B : A → Type ℓ'} {f g : (x : A) → B x}
 funExt p i a = p a i
 
 -- composition of paths needs a filler: use hcomp (Agda.Primitive.Cubical: primHComp)
+infixr 30 _∙_
 _∙_ : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c
 p ∙ q = λ i → hcomp (λ j → λ {(i = i0) → p i0; (i = i1) → q j}) (p i)
 

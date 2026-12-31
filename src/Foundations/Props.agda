@@ -29,11 +29,15 @@ isProp→isSet h = λ x y → isContr→isProp (h x y , λ p i j → hcomp (λ k
 isPropΠ : {A : Type ℓ} {B : A → Type ℓ'} → ((x : A) → isProp (B x)) → isProp ((x : A) → B x)
 isPropΠ h f g = funExt (λ x → h x (f x) (g x))
 
--- Over any path in the base, two points of a family of propositions are connected by a dependent path.
--- Move b along p to b₀ : B a' (the filler c), then use propositionality of B a' to reach b'.
+-- Over any path in the base, two points of a family of propositions are
+-- connected by a dependent path. Move b along p to b₀ : B a' (the filler c),
+-- then use propositionality of B a' to reach b'.
 isProp→PathP : {A : Type ℓ} {B : A → Type ℓ'} → ((x : A) → isProp (B x))
   → {a a' : A} (p : a ≡ a') (b : B a) (b' : B a') → PathP (λ i → B (p i)) b b'
-isProp→PathP {B = B} hB {a' = a'} p b b' = λ i → hcomp (λ j → λ {(i = i0) → b; (i = i1) → hB a' b₀ b' j}) (c i)
+isProp→PathP {B = B} hB {a' = a'} p b b' = λ i →
+  hcomp (λ j → λ { (i = i0) → b
+                 ; (i = i1) → hB a' b₀ b' j })
+        (c i)
   where
     b₀ : B a'
     b₀ = transport (cong B p) b
@@ -51,7 +55,10 @@ isSetΠ h f g p q = λ i j x → h x (f x) (g x) (λ k → p k x) (λ k → q k 
 
 isSet→isPropPathP : {A : Type ℓ} {B : A → Type ℓ'} → ((x : A) → isSet (B x))
   → {a a' : A} (r : a ≡ a') (b : B a) (b' : B a') → isProp (PathP (λ j → B (r j)) b b')
-isSet→isPropPathP {B = B} Bset {a = a} r b = J (λ a₁ p → (b' : B a₁) → isProp (PathP (λ j → B (p j)) b b')) (λ b' → Bset a b b') r 
+isSet→isPropPathP {B = B} Bset {a = a} r b =
+  J (λ a₁ p → (b' : B a₁) → isProp (PathP (λ j → B (p j)) b b'))
+    (λ b' → Bset a b b')
+    r
 
 isSetΣ : {A : Type ℓ} {B : A → Type ℓ'} → isSet A → ((x : A) → isSet (B x)) → isSet (Σ A B)
 isSetΣ Aset Bset x y p q =
