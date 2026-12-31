@@ -7,3 +7,4 @@ import Prelude
 import Foundations.Interval
 import Foundations.Props
 import Algebra.Monoid
+import Algebra.Group
