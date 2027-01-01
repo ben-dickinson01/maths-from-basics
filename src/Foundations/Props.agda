@@ -12,8 +12,9 @@ isProp A = (x y : A) → x ≡ y
 isSet : Type ℓ → Type ℓ
 isSet A = (x y : A) → isProp (x ≡ y)
 
-isContr : Type ℓ → Type ℓ
-isContr A = Σ A λ a → (x : A) → a ≡ x
+-- Agda's own isContr and fiber (centre on the left), which is what `isEquiv` uses.
+open import Agda.Builtin.Cubical.Glue using (module Helpers)
+open Helpers public using (isContr; fiber)
 
 isContr→isProp : {A : Type ℓ} → isContr A → isProp A
 isContr→isProp (a , p) = λ x y → sym (p x) ∙ p y
