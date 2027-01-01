@@ -7,6 +7,7 @@ import Prelude
 import Foundations.Interval
 import Foundations.Props
 import Foundations.PropTrunc
+import Foundations.Equiv
 import Foundations.SetQuotient
 import Algebra.Monoid
 import Algebra.Group.Base
