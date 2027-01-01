@@ -41,3 +41,27 @@ module _ {A : Type ℓ} {R : A → A → Type ℓ'} where
                (elimProp Bprop f x) (elimProp Bprop f y))
       (squash/ x y p q)
       (λ k → elimProp Bprop f (p k)) (λ k → elimProp Bprop f (q k)) i j
+
+  -- Two-argument versions, for binary operations on a quotient.
+  rec2 : {B : Type ℓ''} → isSet B → (f : A → A → B)
+    → ((a b c : A) → R a b → f a c ≡ f b c)
+    → ((a b c : A) → R b c → f a b ≡ f a c)
+    → A / R → A / R → B
+  rec2 Bset f resp₁ resp₂ [ x ] y = rec Bset (f x) (resp₂ x) y
+  -- For eq/ in the first argument, the two functions agree at every y, which is
+  -- a proposition (equality in the set B), so it can be shown on representatives.
+  rec2 Bset f resp₁ resp₂ (eq/ a b x i) y =
+    elimProp (λ z → Bset (rec Bset (f a) (resp₂ a) z) (rec Bset (f b) (resp₂ b) z))
+             (λ c → resp₁ a b c x) y i
+  rec2 Bset f resp₁ resp₂ (squash/ x y p q i j) z =
+    Bset (rec2 Bset f resp₁ resp₂ x z) (rec2 Bset f resp₁ resp₂ y z)
+         (λ k → rec2 Bset f resp₁ resp₂ (p k) z)
+         (λ k → rec2 Bset f resp₁ resp₂ (q k) z) i j
+
+  elimProp2 : {C : A / R → A / R → Type ℓ''} → ((x y : A / R) → isProp (C x y))
+    → ((a b : A) → C [ a ] [ b ]) → (x y : A / R) → C x y
+  elimProp2 {C = C} Cprop f x y =
+    elimProp {B = λ x → (y : A / R) → C x y}
+             (λ a → isPropΠ (Cprop a))
+             (λ a b → elimProp (λ c → Cprop [ a ] c) (λ c → f a c) b)
+             x y
