@@ -14,3 +14,4 @@ import Algebra.Group.Subgroup
 import Algebra.Group.Homomorphism
 import Algebra.Group.Kernel
 import Algebra.Group.Normal
+import Algebra.Group.Product

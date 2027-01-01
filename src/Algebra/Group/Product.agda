@@ -1,0 +1,27 @@
+{-# OPTIONS --cubical --safe #-}
+
+-- The direct product of two groups, with the operations taken componentwise.
+module Algebra.Group.Product where
+
+open import Prelude
+open import Foundations.Interval
+open import Foundations.Props
+open import Algebra.Group.Base
+
+module _ (G : Group {ℓ}) (H : Group {ℓ'}) where
+  private
+    module G = Group G
+    module H = Group H
+
+  GroupProduct : Group {ℓ ⊔ ℓ'}
+  GroupProduct .Group.Carrier = Σ G.Carrier (λ _ → H.Carrier)
+  GroupProduct .Group.CarrierIsSet = isSetΣ G.CarrierIsSet λ x → H.CarrierIsSet
+  GroupProduct .Group._·_ (g , a) (h , b) = (g G.· h) , (a H.· b)
+  GroupProduct .Group.ε = G.ε , H.ε
+  GroupProduct .Group.inv (g , a) = G.inv g , H.inv a
+  GroupProduct .Group.assoc (g , a) (h , b) (k , c) = λ i → G.assoc g h k i , H.assoc a b c i
+  GroupProduct .Group.left-unit (g , a) = λ i → G.left-unit g i , H.left-unit a i
+  GroupProduct .Group.right-unit (g , a) = λ i → G.right-unit g i , H.right-unit a i
+  GroupProduct .Group.left-inv (g , a) = λ i → G.left-inv g i , H.left-inv a i
+  GroupProduct .Group.right-inv (g , a) = λ i → G.right-inv g i , H.right-inv a i
+
