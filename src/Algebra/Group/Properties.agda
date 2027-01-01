@@ -1,29 +1,12 @@
 {-# OPTIONS --cubical --safe #-}
 
--- Groups: a set with an associative operation, a two-sided unit and inverses.
-module Algebra.Group where
+-- Basic consequences of the group axioms: cancellation, uniqueness of
+-- inverses, and solving equations.
+module Algebra.Group.Properties where
 
 open import Prelude
 open import Foundations.Interval
-open import Foundations.Props
-
-record Group : Type (lsuc ℓ) where
-  field
-    Carrier : Type ℓ
-    CarrierIsSet : isSet Carrier
-    _·_ : Carrier → Carrier → Carrier
-    ε : Carrier
-    assoc : (x y z : Carrier) → (x · y) · z ≡ x · (y · z)
-    left-unit : (x : Carrier) → (ε · x) ≡ x
-    right-unit : (x : Carrier) → (x · ε) ≡ x
-    inv : Carrier → Carrier
-    left-inv : (x : Carrier) → (inv x) · x ≡ ε
-    right-inv : (x : Carrier) → x · (inv x) ≡ ε
-
--- Abelian groups: the operation is commutative.
-isAbelian : Group {ℓ} → Type ℓ
-isAbelian G = (g h : Carrier) → g · h ≡ h · g
-  where open Group G
+open import Algebra.Group.Base
 
 module GroupLemmas (G : Group {ℓ}) where
   open Group G
@@ -99,16 +82,3 @@ module GroupLemmas (G : Group {ℓ}) where
 
   solve-right-unique : (a b x : Carrier) → x · a ≡ b → x ≡ b · inv a
   solve-right-unique a b x p = right-cancel a x (b · inv a) (p ∙ sym (solve-right a b))
-
-
-trivialGroup : Group {ℓ}
-trivialGroup .Group.Carrier = Unit
-trivialGroup .Group.CarrierIsSet = isSetUnit
-trivialGroup .Group._·_ = λ {tt tt → tt}
-trivialGroup .Group.ε = tt
-trivialGroup .Group.assoc tt tt tt = refl
-trivialGroup .Group.left-unit tt = refl
-trivialGroup .Group.right-unit tt = refl
-trivialGroup .Group.inv tt = tt
-trivialGroup .Group.left-inv tt = refl
-trivialGroup .Group.right-inv tt = refl

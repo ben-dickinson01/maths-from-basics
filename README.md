@@ -10,6 +10,10 @@ Check everything with `agda src/Everything.agda` (Agda 2.8.0).
 - `src/Prelude.agda` — cubical primitives (renamed: `hcomp`, `transp`, `_∧_`, `~_`), levels, `Σ`.
 - `src/Foundations/Interval.agda` — path algebra: `sym`, `cong`, `funExt`, `_∙_`, `transport`, `subst`, `J`.
 - `src/Foundations/Props.agda` — `isProp`, `isSet`, `isContr` and their basic closure properties.
+- `src/Algebra/Monoid.agda` — the `Monoid` record.
+- `src/Algebra/Group/Base.agda` — the `Group` record and `isAbelian`.
+- `src/Algebra/Group/Properties.agda` — cancellation, uniqueness of inverses, solving equations.
+- `src/Algebra/Group/Examples.agda` — example groups (currently the trivial group).
 
 ## Plan
 The first goal is a first course in group theory; real analysis is the
