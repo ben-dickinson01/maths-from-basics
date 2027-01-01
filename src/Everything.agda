@@ -6,6 +6,7 @@ module Everything where
 import Prelude
 import Foundations.Interval
 import Foundations.Props
+import Foundations.PropTrunc
 import Algebra.Monoid
 import Algebra.Group.Base
 import Algebra.Group.Properties
