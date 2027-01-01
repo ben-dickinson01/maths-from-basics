@@ -80,3 +80,11 @@ isPropisContr {A = A} c = isPropΣ hA (λ a → isPropΠ λ x p q i j → isProp
 isPropisSet : {A : Type ℓ} → isProp (isSet A)
 isPropisSet {A = A} = isPropΠ λ a → isPropΠ λ x → isPropisProp
 
+isContrUnit : isContr (Unit {ℓ})
+isContrUnit = tt , λ {tt → refl}
+
+isPropUnit : isProp (Unit {ℓ})
+isPropUnit = isContr→isProp isContrUnit
+
+isSetUnit : isSet (Unit {ℓ})
+isSetUnit = isProp→isSet isPropUnit
