@@ -8,6 +8,7 @@ open import Foundations.Interval
 open import Foundations.Props
 
 record Group : Type (lsuc ℓ) where
+  infixl 7 _·_
   field
     Carrier : Type ℓ
     CarrierIsSet : isSet Carrier
