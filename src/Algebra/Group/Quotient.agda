@@ -11,6 +11,7 @@ open import Algebra.Group.Base
 open import Algebra.Group.Properties
 open import Algebra.Group.Subgroup
 open import Algebra.Group.Normal
+open import Algebra.Group.Homomorphism
 
 module _ (G : Group {ℓ}) (N : Group.Carrier G → Type ℓ') (nN : IsNormal G N) where
   private
@@ -81,3 +82,13 @@ module _ (G : Group {ℓ}) (N : Group.Carrier G → Type ℓ') (nN : IsNormal G 
     elimProp (λ x → squash/ _ _) (λ a → cong [_] (G.left-inv a))
   QuotientGroup .Group.right-inv =
     elimProp (λ x → squash/ _ _) (λ a → cong [_] (G.right-inv a))
+
+  -- The quotient map sends each element to its class.
+  quotientHom : GroupHom G QuotientGroup
+  quotientHom .GroupHom.fun = [_]
+  quotientHom .GroupHom.isHom .IsGroupHom.pres-· a b = refl
+
+  -- Elements of N are sent to the unit. The converse needs effectiveness of
+  -- the quotient, which needs propositional extensionality.
+  N⊆ker : (a : G.Carrier) → N a → [ a ] ≡ [_] {R = QRel} G.ε
+  N⊆ker a n = eq/ _ _ (subst N (sym (G.right-unit _)) (N.inv-closure a n))
