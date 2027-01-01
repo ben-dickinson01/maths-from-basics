@@ -11,3 +11,4 @@ import Algebra.Group.Base
 import Algebra.Group.Properties
 import Algebra.Group.Examples
 import Algebra.Group.Subgroup
+import Algebra.Group.Homomorphism
