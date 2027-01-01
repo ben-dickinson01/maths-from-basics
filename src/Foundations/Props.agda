@@ -13,17 +13,17 @@ isSet : Type ℓ → Type ℓ
 isSet A = (x y : A) → isProp (x ≡ y)
 
 isContr : Type ℓ → Type ℓ
-isContr A = Σ A λ a → (x : A) → x ≡ a
+isContr A = Σ A λ a → (x : A) → a ≡ x
 
 isContr→isProp : {A : Type ℓ} → isContr A → isProp A
-isContr→isProp (a , p) = λ x y → p x ∙ sym (p y)
+isContr→isProp (a , p) = λ x y → sym (p x) ∙ p y
 
 -- every proposition is a set
 isProp→isSet : {A : Type ℓ} → isProp A → isSet A
-isProp→isSet h = λ x y → isContr→isProp (h x y , λ p i j → hcomp (λ k → λ { (i = i0) → h x (p j) k
+isProp→isSet h = λ x y → isContr→isProp (h x y , λ p → sym (λ i j → hcomp (λ k → λ { (i = i0) → h x (p j) k
   ; (i = i1) → h x (h x y j) k
   ; (j = i0) → h x x k
-  ; (j = i1) → h x y k }) x)
+  ; (j = i1) → h x y k }) x))
 
 -- closure properties
 isPropΠ : {A : Type ℓ} {B : A → Type ℓ'} → ((x : A) → isProp (B x)) → isProp ((x : A) → B x)
@@ -78,7 +78,7 @@ isPropisProp : {A : Type ℓ} → (isProp (isProp A))
 isPropisProp {A = A} f g = λ i x y → isProp→isSet f x y (f x y) (g x y) i
 
 isPropisContr : {A : Type ℓ} → isProp (isContr A)
-isPropisContr {A = A} c = isPropΣ hA (λ a → isPropΠ λ x p q i j → isProp→isSet hA x a p q i j) c
+isPropisContr {A = A} c = isPropΣ hA (λ a → isPropΠ λ x p q i j → isProp→isSet hA a x p q i j) c
   where
     hA : isProp A
     hA = isContr→isProp c

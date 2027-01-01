@@ -53,7 +53,7 @@ constructive mathematics. A longer list, topic by topic, is in
 - Names follow `agda/cubical` so its source stays easy to read alongside.
 - A subset of `A` is a type family `A → Type` whose values are propositions, not
   a bundled subtype.
-- `_∙_` is path composition (`\.`), and `isContr A` has its centre on the right.
+- `_∙_` is path composition (`\.`).
 - The group operation `_·_` is `infixl 7`. Indentation is two spaces.
 - Everything here is constructive: no excluded middle and no choice. If a
   result needs a classical principle, it does not go in this repo (or at least
