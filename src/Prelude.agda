@@ -17,12 +17,20 @@ variable
   ℓ ℓ' ℓ'' : Level
 
 record Σ (A : Type ℓ) (B : A → Type ℓ') : Type (ℓ ⊔ ℓ') where
-  constructor _,_ 
+  constructor _,_
   field
     fst : A
-    snd : B fst 
+    snd : B fst
 
 open Σ public
 
 data Unit {ℓ : Level} : Type ℓ where
   tt : Unit {ℓ}
+
+-- The identity function and function composition.
+id : {A : Type ℓ} → A → A
+id x = x
+
+infixr 9 _∘_
+_∘_ : {A : Type ℓ} {B : Type ℓ'} {C : Type ℓ''} → (B → C) → (A → B) → A → C
+(g ∘ f) x = g (f x)

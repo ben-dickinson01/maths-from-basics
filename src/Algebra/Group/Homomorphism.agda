@@ -22,7 +22,6 @@ module _ (G : Group {ℓ}) (H : Group {ℓ'}) (φ : Group.Carrier G → Group.Ca
   private
     module G = Group G
     module H = Group H
-    module GL = GroupLemmas G
     module HL = GroupLemmas H
   open IsGroupHom hom
 
@@ -37,3 +36,36 @@ module _ (G : Group {ℓ}) (H : Group {ℓ'}) (φ : Group.Carrier G → Group.Ca
   -- φ a · φ (inv a) ≡ φ (a · inv a) ≡ φ ε ≡ ε, so φ (inv a) is the inverse of φ a.
   pres-inv a = HL.right-inv-unique (φ a) (φ (G.inv a))
     (sym (pres-· _ _) ∙ cong φ (G.right-inv a) ∙ pres-ε)
+
+-- The identity is a homomorphism.
+id-isGroupHom : (G : Group {ℓ}) → IsGroupHom G G id
+id-isGroupHom G .IsGroupHom.pres-· a b = refl
+
+-- Composites of homomorphisms are homomorphisms.
+module _ (G : Group {ℓ}) (H : Group {ℓ'}) (K : Group {ℓ''})
+         (φ : Group.Carrier G → Group.Carrier H)
+         (ψ : Group.Carrier H → Group.Carrier K)
+         (homφ : IsGroupHom G H φ) (homψ : IsGroupHom H K ψ) where
+
+  ∘-isGroupHom : IsGroupHom G K (ψ ∘ φ)
+  ∘-isGroupHom .IsGroupHom.pres-· a b =
+    cong ψ (IsGroupHom.pres-· homφ _ _) ∙ IsGroupHom.pres-· homψ _ _
+
+-- A bundled homomorphism: a function together with a proof that it preserves ·.
+record GroupHom (G : Group {ℓ}) (H : Group {ℓ'}) : Type (ℓ ⊔ ℓ') where
+  field
+    fun : Group.Carrier G → Group.Carrier H
+    isHom : IsGroupHom G H fun
+
+idHom : (G : Group {ℓ}) → GroupHom G G
+idHom G = record { fun = id ; isHom = id-isGroupHom G }
+
+-- compHom ψ φ is "ψ after φ", in the order of function composition.
+compHom : {G : Group {ℓ}} {H : Group {ℓ'}} {K : Group {ℓ''}}
+  → GroupHom H K → GroupHom G H → GroupHom G K
+compHom {G = G} {H = H} {K = K} ψ φ = record
+  { fun = GroupHom.fun ψ ∘ GroupHom.fun φ
+  ; isHom = ∘-isGroupHom G H K
+      (GroupHom.fun φ) (GroupHom.fun ψ)
+      (GroupHom.isHom φ) (GroupHom.isHom ψ)
+  }
