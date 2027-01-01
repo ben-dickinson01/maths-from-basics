@@ -5,6 +5,7 @@ module Algebra.Group.Homomorphism where
 
 open import Prelude
 open import Foundations.Interval
+open import Foundations.Props
 open import Algebra.Group.Base
 open import Algebra.Group.Properties
 
@@ -69,3 +70,18 @@ compHom {G = G} {H = H} {K = K} ψ φ = record
       (GroupHom.fun φ) (GroupHom.fun ψ)
       (GroupHom.isHom φ) (GroupHom.isHom ψ)
   }
+
+-- Being a homomorphism is a property of a function, not extra structure.
+isPropIsGroupHom : (G : Group {ℓ}) (H : Group {ℓ'}) (φ : Group.Carrier G → Group.Carrier H)
+  → isProp (IsGroupHom G H φ)
+isPropIsGroupHom G H φ x y = λ i → record
+  { pres-· = λ a b →
+      Group.CarrierIsSet H _ _ (IsGroupHom.pres-· x a b) (IsGroupHom.pres-· y a b) i
+  }
+
+-- Two bundled homomorphisms are equal as soon as their underlying functions are.
+GroupHom≡ : {G : Group {ℓ}} {H : Group {ℓ'}} {f g : GroupHom G H}
+  → GroupHom.fun f ≡ GroupHom.fun g → f ≡ g
+GroupHom≡ {G = G} {H = H} {f = f} {g = g} p i .GroupHom.fun x = p i x
+GroupHom≡ {G = G} {H = H} {f = f} {g = g} p i .GroupHom.isHom =
+  isProp→PathP (isPropIsGroupHom G H) p (GroupHom.isHom f) (GroupHom.isHom g) i

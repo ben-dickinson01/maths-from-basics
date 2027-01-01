@@ -7,6 +7,7 @@ open import Prelude
 open import Foundations.Interval
 open import Foundations.Props
 open import Algebra.Group.Base
+open import Algebra.Group.Homomorphism
 
 module _ (G : Group {ℓ}) (H : Group {ℓ'}) where
   private
@@ -25,3 +26,26 @@ module _ (G : Group {ℓ}) (H : Group {ℓ'}) where
   GroupProduct .Group.left-inv (g , a) = λ i → G.left-inv g i , H.left-inv a i
   GroupProduct .Group.right-inv (g , a) = λ i → G.right-inv g i , H.right-inv a i
 
+  -- The two projections are homomorphisms.
+  π₁ : GroupHom GroupProduct G
+  π₁ = record
+    { fun = fst
+    ; isHom = record { pres-· = λ a b → refl }
+    }
+
+  π₂ : GroupHom GroupProduct H
+  π₂ = record
+    { fun = snd
+    ; isHom = record { pres-· = λ a b → refl }
+    }
+
+  -- A pair of homomorphisms out of K is a homomorphism into the product.
+  pairHom : {K : Group {ℓ''}} → GroupHom K G → GroupHom K H → GroupHom K GroupProduct
+  pairHom f g = record
+    { fun = λ x → GroupHom.fun f x , GroupHom.fun g x
+    ; isHom = record
+        { pres-· = λ a b i →
+            IsGroupHom.pres-· (GroupHom.isHom f) a b i
+            , IsGroupHom.pres-· (GroupHom.isHom g) a b i
+        }
+    }
