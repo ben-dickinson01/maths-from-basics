@@ -8,7 +8,7 @@ open import Prelude
 open import Foundations.Interval
 open import Foundations.Props
 open import Agda.Builtin.Cubical.Glue public
-  using (isEquiv; equiv-proof; _≃_; equivFun)
+  using (isEquiv; equiv-proof; _≃_; equivFun; primGlue)
 
 idEquiv : (A : Type ℓ) → A ≃ A
 idEquiv A = id , record
@@ -27,3 +27,12 @@ propBiimpl→Equiv Aprop Bprop f g .fst = f
 propBiimpl→Equiv Aprop Bprop f g .snd .equiv-proof y =
   (g y , Bprop _ _)
   , λ x → Σ≡Prop (λ a → isProp→isSet Bprop _ _) (Aprop (g y) (fst x))
+
+ua : {A B : Type ℓ} → A ≃ B → A ≡ B
+ua {A = A} {B = B} e = λ i →
+  primGlue B {φ = ~ i ∨ i}
+    (λ { (i = i0) → A ; (i = i1) → B })
+    (λ { (i = i0) → e ; (i = i1) → idEquiv B })
+-- Transporting along ua e applies the equivalence.
+uaβ : {A B : Type ℓ} (e : A ≃ B) (a : A) → transport (ua e) a ≡ equivFun e a
+uaβ e a = transportRefl (equivFun e a)

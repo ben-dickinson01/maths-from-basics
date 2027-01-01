@@ -31,6 +31,11 @@ p ∙ q = λ i → hcomp (λ j → λ {(i = i0) → p i0; (i = i1) → q j}) (p 
 transport : {A B : Type ℓ} → A ≡ B → A → B
 transport p a = transp (λ i → p i) i0 a
 
+-- Transport along refl is the identity, but only up to a path: cubical type
+-- theory has no regularity, so transp over a constant family doesn't reduce.
+transportRefl : {A : Type ℓ} (x : A) → transport (refl {a = A}) x ≡ x
+transportRefl {A = A} x = λ i → transp (λ _ → A) i x
+
 -- dependent paths and transport in a family
 subst : {A : Type ℓ} (B : A → Type ℓ') {a b : A} → a ≡ b → B a → B b
 subst B p x = transport (cong B p) x
