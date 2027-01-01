@@ -7,6 +7,7 @@ open import Prelude
 open import Foundations.Interval
 open import Foundations.Props
 open import Foundations.SetQuotient
+open import Foundations.Effective
 open import Algebra.Group.Base
 open import Algebra.Group.Properties
 open import Algebra.Group.Subgroup
@@ -92,3 +93,32 @@ module _ (G : Group {ℓ}) (N : Group.Carrier G → Type ℓ') (nN : IsNormal G 
   -- the quotient, which needs propositional extensionality.
   N⊆ker : (a : G.Carrier) → N a → [ a ] ≡ [_] {R = QRel} G.ε
   N⊆ker a n = eq/ _ _ (subst N (sym (G.right-unit _)) (N.inv-closure a n))
+
+  -- QRel is a proposition-valued equivalence relation, so the quotient is effective.
+  QRel-prop : (a b : G.Carrier) → isProp (QRel a b)
+  QRel-prop a b = N.isPropH _
+
+  QRel-refl : (a : G.Carrier) → QRel a a
+  QRel-refl a = subst N (sym (G.left-inv a)) N.ε-closure
+
+  QRel-sym : (a b : G.Carrier) → QRel a b → QRel b a
+  QRel-sym a b r = subst N eqn (N.inv-closure _ r)
+    where
+      -- inv b · a is the inverse of inv a · b.
+      eqn : G.inv (G.inv a G.· b) ≡ G.inv b G.· a
+      eqn = GL.inv-comp _ _ ∙ cong (λ x → G.inv b G.· x) (GL.inv-inv a)
+
+  QRel-trans : (a b c : G.Carrier) → QRel a b → QRel b c → QRel a c
+  QRel-trans a b c r s = subst N eqn (N.·-closure (G.inv a G.· b) (G.inv b G.· c) r s)
+    where
+      -- (inv a · b) · (inv b · c) collapses to inv a · c.
+      eqn : (G.inv a G.· b) G.· (G.inv b G.· c) ≡ G.inv a G.· c
+      eqn =
+        G.assoc _ _ _
+        ∙ cong (λ x → G.inv a G.· x)
+               (sym (G.assoc _ _ _)
+                ∙ cong (λ x → x G.· c) (G.right-inv b)
+                ∙ G.left-unit c)
+
+  quotient-effective : (a b : G.Carrier) → [_] {R = QRel} a ≡ [_] {R = QRel} b → QRel a b
+  quotient-effective = effective QRel-prop QRel-refl QRel-sym QRel-trans
