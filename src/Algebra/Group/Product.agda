@@ -49,3 +49,18 @@ module _ (G : Group {ℓ}) (H : Group {ℓ'}) where
             , IsGroupHom.pres-· (GroupHom.isHom g) a b i
         }
     }
+
+  -- Projecting a pair of homomorphisms recovers each of them.
+  π₁-pairHom : {K : Group {ℓ''}} (f : GroupHom K G) (g : GroupHom K H)
+    → compHom π₁ (pairHom f g) ≡ f
+  π₁-pairHom f g = GroupHom≡ refl
+
+  π₂-pairHom : {K : Group {ℓ''}} (f : GroupHom K G) (g : GroupHom K H)
+    → compHom π₂ (pairHom f g) ≡ g
+  π₂-pairHom f g = GroupHom≡ refl
+
+  -- Uniqueness: a homomorphism into the product is determined by its two projections.
+  pairHom-unique : {K : Group {ℓ''}} (f : GroupHom K G) (g : GroupHom K H)
+    (h : GroupHom K GroupProduct)
+    → compHom π₁ h ≡ f → compHom π₂ h ≡ g → h ≡ pairHom f g
+  pairHom-unique f g h p q = GroupHom≡ (funExt λ x → λ i → GroupHom.fun (p i) x , GroupHom.fun (q i) x)
