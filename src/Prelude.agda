@@ -23,3 +23,6 @@ record Σ (A : Type ℓ) (B : A → Type ℓ') : Type (ℓ ⊔ ℓ') where
     snd : B fst 
 
 open Σ public
+
+data Unit {ℓ : Level} : Type ℓ where
+  tt : Unit {ℓ}
