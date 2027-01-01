@@ -6,6 +6,9 @@ Formalising mathematics from the foundations up, in Cubical Agda, using only
 Agda's built-in cubical primitives (no external library). The long-term aim is
 to reach some real analysis.
 
+This is a learning project: my first formalisation in Cubical Agda, following a
+first course in group theory.
+
 Check everything with `agda src/Everything.agda` (Agda 2.8.0). The same command
 runs in CI (`.github/workflows/check.yml`) on every push to `main` and on pull
 requests.
