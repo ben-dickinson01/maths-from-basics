@@ -50,6 +50,12 @@ isPropΣ hA hB x y = λ i → p i , isProp→PathP hB p (snd x) (snd y) i
   where
     p = hA (fst x) (fst y)
 
+-- Two pairs whose second components are propositions are equal as soon as
+-- their first components are.
+Σ≡Prop : {A : Type ℓ} {B : A → Type ℓ'} → ((x : A) → isProp (B x))
+  → {u v : Σ A B} → fst u ≡ fst v → u ≡ v
+Σ≡Prop hB {u = u} {v = v} p = λ i → p i , isProp→PathP hB p (snd u) (snd v) i
+
 isSetΠ : {A : Type ℓ} {B : A → Type ℓ'} → ((x : A) → isSet (B x)) → isSet ((x : A) → B x)
 isSetΠ h f g p q = λ i j x → h x (f x) (g x) (λ k → p k x) (λ k → q k x) i j
 
