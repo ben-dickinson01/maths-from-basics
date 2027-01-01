@@ -33,6 +33,24 @@ ua {A = A} {B = B} e = λ i →
   primGlue B {φ = ~ i ∨ i}
     (λ { (i = i0) → A ; (i = i1) → B })
     (λ { (i = i0) → e ; (i = i1) → idEquiv B })
+
 -- Transporting along ua e applies the equivalence.
 uaβ : {A B : Type ℓ} (e : A ≃ B) (a : A) → transport (ua e) a ≡ equivFun e a
 uaβ e a = transportRefl (equivFun e a)
+
+-- Being an equivalence is a property of a function, not extra structure.
+isPropIsEquiv : {A : Type ℓ} {B : Type ℓ'} (f : A → B) → isProp (isEquiv f)
+isPropIsEquiv f p q i .equiv-proof y = isPropisContr (p .equiv-proof y) (q .equiv-proof y) i
+
+-- Propositional extensionality: logically equivalent propositions are equal.
+propExt : {P Q : Type ℓ} → isProp P → isProp Q → (P → Q) → (Q → P) → P ≡ Q
+propExt Pprop Qprop f g = ua (propBiimpl→Equiv Pprop Qprop f g)
+
+-- A path of types gives an equivalence, by transport. Along refl, transport is
+-- only equal to id (transportRefl), so the base case transports isEquiv id.
+pathToEquiv : {A B : Type ℓ} → A ≡ B → A ≃ B
+pathToEquiv {A = A} p =
+  transport p
+  , J (λ C q → isEquiv (transport q))
+      (subst isEquiv (sym (funExt transportRefl)) (snd (idEquiv A)))
+      p

@@ -21,10 +21,20 @@ isContr→isProp (a , p) = λ x y → sym (p x) ∙ p y
 
 -- every proposition is a set
 isProp→isSet : {A : Type ℓ} → isProp A → isSet A
-isProp→isSet h = λ x y → isContr→isProp (h x y , λ p → sym (λ i j → hcomp (λ k → λ { (i = i0) → h x (p j) k
-  ; (i = i1) → h x (h x y j) k
-  ; (j = i0) → h x x k
-  ; (j = i1) → h x y k }) x))
+isProp→isSet h = λ x y →
+  isContr→isProp
+    ( h x y
+    , λ p → sym (λ i j →
+        hcomp (λ k → λ { (i = i0) → h x (p j) k
+                       ; (i = i1) → h x (h x y j) k
+                       ; (j = i0) → h x x k
+                       ; (j = i1) → h x y k })
+              x) )
+
+-- A retract of a proposition is a proposition.
+isPropRetract : {A : Type ℓ} {B : Type ℓ'} (f : A → B) (g : B → A)
+  → ((a : A) → g (f a) ≡ a) → isProp B → isProp A
+isPropRetract f g retr Bprop a a' = sym (retr a) ∙ cong g (Bprop _ _) ∙ retr a'
 
 -- closure properties
 isPropΠ : {A : Type ℓ} {B : A → Type ℓ'} → ((x : A) → isProp (B x)) → isProp ((x : A) → B x)

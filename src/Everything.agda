@@ -8,6 +8,8 @@ import Foundations.Interval
 import Foundations.Props
 import Foundations.PropTrunc
 import Foundations.Equiv
+import Foundations.Univalence
+import Foundations.Effective
 import Foundations.SetQuotient
 import Algebra.Monoid
 import Algebra.Group.Base
