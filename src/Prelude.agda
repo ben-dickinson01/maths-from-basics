@@ -16,13 +16,8 @@ open import Agda.Builtin.Cubical.Sub public
 variable
   ℓ ℓ' ℓ'' : Level
 
-record Σ (A : Type ℓ) (B : A → Type ℓ') : Type (ℓ ⊔ ℓ') where
-  constructor _,_
-  field
-    fst : A
-    snd : B fst
-
-open Σ public
+-- Agda's own Σ, so that it agrees with the Σ used by the Glue primitive's `_≃_`.
+open import Agda.Builtin.Sigma public
 
 data Unit {ℓ : Level} : Type ℓ where
   tt : Unit {ℓ}
