@@ -18,3 +18,4 @@ import Algebra.Group.Kernel
 import Algebra.Group.Normal
 import Algebra.Group.Product
 import Algebra.Group.Isomorphism
+import Algebra.Group.Quotient

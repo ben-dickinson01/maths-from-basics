@@ -65,3 +65,12 @@ module _ {A : Type ℓ} {R : A → A → Type ℓ'} where
              (λ a → isPropΠ (Cprop a))
              (λ a b → elimProp (λ c → Cprop [ a ] c) (λ c → f a c) b)
              x y
+
+  elimProp3 : {D : A / R → A / R → A / R → Type ℓ''}
+    → ((x y z : A / R) → isProp (D x y z))
+    → ((a b c : A) → D [ a ] [ b ] [ c ]) → (x y z : A / R) → D x y z
+  elimProp3 {D = D} Dprop f x y z =
+    elimProp2 {C = λ y z → D x y z}
+              (Dprop x)
+              (λ a b → elimProp (λ w → Dprop w [ a ] [ b ]) (λ c → f c a b) x)
+              y z
